@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 LaunchFlow Startup Frontend Template
 
-## Getting Started
+A production-ready, minimalist, and ultra-high-performance **Next.js 16 (App Router)** template designed for modern SaaS and Web Applications.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## ✨ Features Included
+
+- **⚡ Modern Tech Stack**: Next.js 16 (App Router + Turbopack), React 19, TypeScript, Tailwind CSS v4.
+- **🔐 Complete Auth Workflow**:
+  - Sign In (`/login`)
+  - Registration (`/register`)
+  - Forgot Password with 6-digit Gmail OTP verification (`/forgot-password`)
+  - Password Reset (`/reset-password`)
+- **📊 Clean Dashboard Shell**:
+  - Full-width fluid responsive layout
+  - Header user greeting (`Welcome back, Alex Rivera 👋`)
+  - Notification Bell & Profile dropdown menu (`Settings`, `Logout`)
+  - Sub-routes (`/dashboard`, `/analytics`, `/projects`, `/customers`, `/settings`)
+- **🎨 Global Theme System**:
+  - CSS variables for 1-click re-branding (`--primary`, `--secondary`, `--background`, `--card`)
+- **🔔 Toast System**: Sonner toast notifications positioned at bottom-right.
+- **📝 Form Validation**: Centralized Zod schemas + `react-hook-form`.
+
+---
+
+## 📁 Directory Structure
+
+```text
+src/
+├── app/
+│   ├── (auth)/             # Login, Register, Forgot Password, Reset Password
+│   ├── dashboard/          # Dashboard layout & sub-pages (Analytics, Projects, Customers, Settings)
+│   ├── globals.css         # Global HSL design variables & Tailwind theme configuration
+│   ├── layout.tsx          # Root layout with Plus Jakarta Sans & Sonner Toaster
+│   └── page.tsx            # High-conversion Landing Page
+├── components/
+│   ├── common/             # Reusable UI (Container, Header, Footer, Logo, PageHeader, EmptyState, Skeleton)
+│   ├── landing/            # Landing page sections (Hero, Features, Pricing, Testimonials, FAQ)
+│   └── ui/                 # Accessible UI components (Button)
+├── config/
+│   └── site.ts             # Centralized site configuration & navigation
+├── lib/
+│   └── validations/        # Zod validation schemas
+└── types/                  # TypeScript type definitions
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Getting Started
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. Installation
 
-## Learn More
+```bash
+bun install # or npm install
+```
 
-To learn more about Next.js, take a look at the following resources:
+### 2. Run Development Server
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+bun run dev # or npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Deploy on Vercel
+### 3. Build for Production
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+bun run build # or npm run build
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 🎨 Changing Brand Theme Colors
+
+To customize the primary color for your startup, open `src/app/globals.css` and update `--primary`:
+
+```css
+:root {
+  /* Change this hex/HSL to your startup's brand color */
+  --primary: #2563eb;
+}
+```
+
+The entire landing page, auth forms, buttons, badges, and dashboard layout will automatically update!
